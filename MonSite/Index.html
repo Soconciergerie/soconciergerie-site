@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So'Conciergerie - Gestion locative Landes</title>
+    <!-- Google Fonts - Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome pour les icônes sociales -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 0.5rem 2rem;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-nav {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .logo-nav:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2c5530;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: 1rem;
+        }
+
+        .lang-switcher img {
+            width: 30px;
+            height: 20px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: transform 0.2s ease;
+            object-fit: cover;
+        }
+
+        .lang-switcher img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .burger {
+            display: none;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translateX(-50%) translateY(-50%);
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-hero {
+            width: 280px;
+            height: auto;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #2c5530;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h2 {
+            color: #2c5530;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2rem;
+        }
+
+        h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+        }
+
+        .packs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pack-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pack-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: #2c5530;
+        }
+
+        .pack-card.popular {
+            border-color: #2c5530;
+            transform: scale(1.05);
+        }
+
+        .pack-card.popular:hover {
+            transform: translateY(-5px) scale(1.07);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #2c5530;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .pack-card h3 {
+            font-size: 1.5rem;
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .pack-card .pack-subtitle {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .commission {
+            font-size: 2.5rem;
+            color: #2c5530;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .commission small {
+            font-size: 1rem;
+            font-weight: normal;
+            color: #666;
+        }
+
+        .pack-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .pack-card li {
+            padding: 0.5rem 0 0.5rem 1.5rem;
+            position: relative;
+        }
+
+        .pack-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2c5530;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #2c5530;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background: #1e3d21;
+            transform: scale(1.05);
+        }
+
+        .temoignages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .temoignage-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .temoignage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .temoignage-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .temoignage-auteur {
+            font-weight: bold;
+            color: #2c5530;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c5530;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Lora', serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2c5530;
+        }
+
+        .biens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            min-height: 200px;
+        }
+
+        .bien-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .bien-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .bien-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .bien-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #2c5530;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .bien-info {
+            padding: 1.5rem;
+        }
+
+        .bien-info h3 {
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .bien-localisation {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .bien-prix {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c5530;
+        }
+
+        .bien-prix small {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #666;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .service-card h3 {
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-prix {
+            color: #2c5530;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .territoire {
+            background: #f8f9fa;
+            max-width: 100%;
+        }
+
+        .territoire-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-top: 3rem;
+        }
+
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .map-item {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .map-city {
+            font-weight: bold;
+            color: #2c5530;
+        }
+
+        .map-center {
+            text-align: center;
+            margin: 2rem 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c5530;
+        }
+
+        .map-tag {
+            display: inline-block;
+            background: #2c5530;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .map-iframe {
+            margin-top: 3rem;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .pourquoi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pourquoi-card {
+            text-align: center;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .pourquoi-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pourquoi-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pourquoi-card h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+        }
+
+        .decouvrir-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .decouvrir-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .decouvrir-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .decouvrir-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .decouvrir-info {
+            padding: 1.5rem;
+        }
+
+        .decouvrir-info h3 {
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        .decouvrir-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .decouvrir-tag {
+            display: inline-block;
+            margin-top: 1rem;
+            color: #2c5530;
+            font-weight: 500;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-item h3 {
+            color: #2c5530;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #2c5530;
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: left;
+        }
+
+        .footer-logo {
+            width: 120px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-social {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .footer-social a {
+            color: white;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            transform: scale(1.2);
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        #scrollBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2c5530;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 99;
+        }
+
+        #scrollBtn:hover {
+            background: #1e3d21;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 2rem;
+                text-align: center;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .burger {
+                display: block;
+            }
+
+            .lang-switcher {
+                margin: 1rem 0 0 0;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .logo-hero {
+                width: 180px;
+            }
+
+            .pack-card.popular {
+                transform: scale(1);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <img src="images/logo.png" alt="So'Conciergerie" class="logo-nav">
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#territoire">Notre territoire</a></li>
+            <li><a href="#proprietaires">Propriétaires</a></li>
+            <li><a href="#voyageurs">Voyageurs</a></li>
+            <li><a href="#decouvrir">Découvrir les Landes</a></li>
+            <li><a href="#pourquoi">Pourquoi nous</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li class="lang-switcher">
+                <img src="https://flagcdn.com/fr.svg" alt="Français" onclick="switchLanguage('fr')">
+                <img src="https://flagcdn.com/gb.svg" alt="English" onclick="switchLanguage('en')">
+                <img src="https://flagcdn.com/es.svg" alt="Español" onclick="switchLanguage('es')">
+                <img src="https://flagcdn.com/de.svg" alt="Deutsch" onclick="switchLanguage('de')">
+            </li>
+        </ul>
+        <div class="burger" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <header class="hero" id="accueil">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <img src="images/logo.png" alt="So'Conciergerie" class="logo-hero">
+            <h1>Conciergerie dans les Landes</h1>
+            <p>Solutions sur mesure pour propriétaires et voyageurs</p>
+        </div>
+    </header>
+
+    <section id="territoire" class="territoire">
+        <div class="territoire-container">
+            <h2 class="section-title">Notre territoire</h2>
+            <p class="section-subtitle">Basée à Gastes, nous rayonnons dans tout le Pays de Born, des lacs à l'océan.</p>
+            
+            <div class="map-container">
+                <div class="map-grid">
+                    <div class="map-item"><div class="map-city">Gastes</div></div>
+                    <div class="map-item"><div class="map-city">Parentis</div></div>
+                    <div class="map-item"><div class="map-city">Biscarrosse</div></div>
+                    <div class="map-item"><div class="map-city">Mimizan</div></div>
+                </div>
+                <div class="map-center">
+                    <span class="map-tag">Gastes (40160) · À 20 min de l'océan</span>
+                </div>
+            </div>
+
+            <div class="map-iframe">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d115578.53973899827!2d-1.225635993359373!3d44.326666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd0d1a0f0a0a0a0f%3A0x3b3b3b3b3b3b3b!2sGastes!5e0!3m2!1sfr!2sfr!4v1234567890" 
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="proprietaires">
+        <h2 class="section-title">🏡 Vous êtes propriétaire ?</h2>
+        <p class="section-subtitle">Confiez-nous votre bien et maximisez vos revenus en toute sérénité.</p>
+
+        <div class="packs-grid">
+            <!-- Pack CONFORT -->
+            <div class="pack-card">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <span style="font-size: 2rem;">😌</span>
+                    <h3 style="margin: 0;">Pack Confort</h3>
+                </div>
+                <p class="pack-subtitle">L'essentiel pour un accueil sans stress</p>
+                <div class="commission">15% <small>de commission</small></div>
+                <ul>
+                    <li>Check-in et check-out professionnels</li>
+                    <li>Remise des clés, présentation du bien et des équipements</li>
+                    <li>Ménage de fin de séjour</li>
+                </ul>
+                <a href="#contact" class="btn">Choisir ce pack</a>
+            </div>
+
+            <!-- Pack SÉRÉNITÉ (populaire) -->
+            <div class="pack-card popular">
+                <span class="popular-badge">⭐ Le plus populaire</span>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <span style="font-size: 2rem;">🌿</span>
+                    <h3 style="margin: 0;">Pack Sérénité</h3>
+                </div>
+                <p class="pack-subtitle">Le meilleur rapport services/prix</p>
+                <div class="commission">20% <small>de commission</small></div>
+                <ul>
+                    <li>Tout le pack Confort inclus</li>
+                    <li>Gestion des réservations</li>
+                    <li>Petites maintenances</li>
+                    <li>Mise en avant photo</li>
+                    <li>Assistance voyageur 24/7</li>
+                    <li>Compte rendu de séjour</li>
+                </ul>
+                <a href="#contact" class="btn">Choisir ce pack</a>
+            </div>
+
+            <!-- Pack PREMIUM -->
+            <div class="pack-card">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <span style="font-size: 2rem;">👑</span>
+                    <h3 style="margin: 0;">Pack Premium</h3>
+                </div>
+                <p class="pack-subtitle">La tranquillité absolue</p>
+                <div class="commission">25% <small>de commission</small></div>
+                <ul>
+                    <li>Tout le pack Sérénité inclus</li>
+                    <li>Gestion des interventions et démarches en cas de sinistre</li>
+                    <li>Déclaration taxe de séjour</li>
+                    <li>Panier d'accueil offert aux voyageurs</li>
+                    <li>Entretien des extérieurs</li>
+                    <li>Visite de contrôle à mi-séjour</li>
+                    <li>Gardiennage hebdomadaire en cas de vacance locative</li>
+                    <li>Gestion et réapprovisionnement des consommables</li>
+                </ul>
+                <a href="#contact" class="btn">Choisir ce pack</a>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 4rem;">Ils nous font confiance</h2>
+        <div class="temoignages-grid" style="display: flex; justify-content: center;">
+            <div class="temoignage-card" style="text-align: center; max-width: 500px;">
+                <p class="temoignage-text" style="font-style: normal; font-size: 1.2rem;">
+                    ⭐⭐⭐⭐⭐
+                </p>
+                <p class="temoignage-text">
+                    Les avis de nos clients arrivent très bientôt !
+                </p>
+                <div class="temoignage-auteur" style="margin-top: 1rem;">
+                    L'équipe So'Conciergerie
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="voyageurs">
+        <h2 class="section-title">🌊 Vous partez en vacances ?</h2>
+        <p class="section-subtitle">Découvrez nos biens d'exception et nos services sur mesure pour un séjour inoubliable.</p>
+
+        <div class="biens-grid" style="display: flex; justify-content: center; align-items: center;">
+            <div class="temoignage-card" style="text-align: center; max-width: 500px;">
+                <p class="temoignage-text" style="font-style: normal;">
+                    Nos annonces arrivent très bientôt !
+                </p>
+                <div class="temoignage-auteur" style="margin-top: 1rem;">
+                    L'équipe So'Conciergerie
+                </div>
+            </div>
+        </div>
+
+        <h2 style="margin-top: 4rem;">Services à la carte</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🥐</div>
+                <h3>Petit-déjeuner</h3>
+                <p>Croissant ou chocolatine, thé ou café, jus d'orange frais, pain frais et confiture</p>
+                <div class="service-prix">15€<small>/pers</small></div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🧺</div>
+                <h3>Panier accueil</h3>
+                <p>Produits locaux</p>
+                <div class="service-prix">23€</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👶</div>
+                <h3>Package bébé</h3>
+                <p>Lit, chaise, baignoire</p>
+                <div class="service-prix">15€</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛒</div>
+                <h3>Courses</h3>
+                <p>Faites votre drive, profitez de votre temps, on le récupère pour vous</p>
+                <div class="service-prix">35€</div>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🍷</div>
+                <h3>Coffret apéro</h3>
+                <p>Une bouteille de vin (rouge ou blanc), un saucisson artisanal et un pâté artisanal</p>
+                <div class="service-prix">23€</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="decouvrir">
+        <h2 class="section-title">🌲 Découvrir les Landes</h2>
+        <p class="section-subtitle">Plages secrètes, activités incontournables et bonnes adresses de locaux.</p>
+
+        <div class="decouvrir-grid">
+            <div class="decouvrir-card">
+                <div class="decouvrir-image" style="background-image: url('images/biscarrosse.jpg')"></div>
+                <div class="decouvrir-info">
+                    <h3>Plage de Biscarrosse</h3>
+                    <p>Spot de surf mythique, dunes et ambiance décontractée. Idéal pour les familles et les surfeurs.</p>
+                    <span class="decouvrir-tag">🏖️ À 15 min</span>
+                </div>
+            </div>
+            <div class="decouvrir-card">
+                <div class="decouvrir-image" style="background-image: url('images/parentis.jpg')"></div>
+                <div class="decouvrir-info">
+                    <h3>Lac de Parentis</h3>
+                    <p>Parfait pour le paddle, le kayak ou une baignade paisible entourée de pins.</p>
+                    <span class="decouvrir-tag">🚣 À 10 min</span>
+                </div>
+            </div>
+            <div class="decouvrir-card">
+                <div class="decouvrir-image" style="background-image: url('images/mimizan.jpg')"></div>
+                <div class="decouvrir-info">
+                    <h3>Courant de Mimizan</h3>
+                    <p>Balade en canoë au fil de l'eau, paysages sauvages entre forêt et océan. Un vrai dépaysement.</p>
+                    <span class="decouvrir-tag">🌊 À 20 min</span>
+                </div>
+            </div>
+            <div class="decouvrir-card">
+                <div class="decouvrir-image" style="background-image: url('images/foret.jpg')"></div>
+                <div class="decouvrir-info">
+                    <h3>Forêt landaise</h3>
+                    <p>Randonnées à pied ou à vélo, sentiers ombragés, air pur et dépaysement total.</p>
+                    <span class="decouvrir-tag">🌲 Partout</span>
+                </div>
+            </div>
+            <div class="decouvrir-card">
+                <div class="decouvrir-image" style="background-image: url('images/dune.jpg')"></div>
+                <div class="decouvrir-info">
+                    <h3>Dune du Pilat</h3>
+                    <p>La plus haute dune d'Europe, vue à couper le souffle sur le bassin et l'océan.</p>
+                    <span class="decouvrir-tag">🏜️ À 30 min</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pourquoi">
+        <h2 class="section-title">Pourquoi choisir So'Conciergerie ?</h2>
+        <p class="section-subtitle">Une équipe passionnée, une connaissance parfaite du territoire et un service sur mesure.</p>
+
+        <div class="pourquoi-grid">
+            <div class="pourquoi-card">
+                <div class="pourquoi-icon">🌲</div>
+                <h3>Experts des Landes</h3>
+                <p>Nous connaissons chaque recoin du Pays de Born, des lacs à l'océan.</p>
+            </div>
+            <div class="pourquoi-card">
+                <div class="pourquoi-icon">🤝</div>
+                <h3>Confiance</h3>
+                <p>Une expertise reconnue par les propriétaires locaux.</p>
+            </div>
+            <div class="pourquoi-card">
+                <div class="pourquoi-icon">⚡</div>
+                <h3>Réactivité</h3>
+                <p>Une équipe disponible 7j/7 pour vous accompagner.</p>
+            </div>
+            <div class="pourquoi-card">
+                <div class="pourquoi-icon">🎯</div>
+                <h3>Sur mesure</h3>
+                <p>Des solutions adaptées à chaque besoin, chaque budget.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Discutons de votre projet</h2>
+        <p class="section-subtitle">Que vous soyez propriétaire ou voyageur, nous sommes à votre écoute.</p>
+
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📍 Adresse</h3>
+                    <p>40160 Gastes<br>Landes, France</p>
+                </div>
+                <div class="contact-item">
+                    <h3>📞 Téléphone</h3>
+                    <p>06 43 35 11 52</p>
+                </div>
+                <div class="contact-item">
+                    <h3>✉️ Email</h3>
+                    <p><a href="mailto:contact.soconciergerie@gmail.com" style="color: #2c5530; text-decoration: none;">contact.soconciergerie@gmail.com</a></p>
+                </div>
+            </div>
+
+            <!-- FORMULAIRE FONCTIONNEL -->
+            <form class="contact-form" action="https://formspree.io/f/mnjbyrdg" method="POST">
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" name="nom" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Vous êtes *</label>
+                    <select name="type">
+                        <option value="proprietaire">Propriétaire</option>
+                        <option value="voyageur">Voyageur</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Message *</label>
+                    <textarea name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width:100%">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <img src="images/logo.png" alt="So'Conciergerie" class="footer-logo">
+                <p>Votre conciergerie de confiance dans les Landes.</p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/soconciergerie_landes?igsh=MWp1dGhkbDB5d3N6Nw==" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.facebook.com/share/1DF3uo5DBo/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Navigation</h3>
+                <a href="#accueil">Accueil</a>
+                <a href="#territoire">Notre territoire</a>
+                <a href="#proprietaires">Propriétaires</a>
+                <a href="#voyageurs">Voyageurs</a>
+                <a href="#decouvrir">Découvrir les Landes</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-links">
+                <h3>Informations</h3>
+                <a href="mentions-legales.html">Mentions légales</a>
+                <a href="cgv.html">CGV</a>
+                <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                    SIRET : 853 490 043 00025<br>
+                    RCS Mont de Marsan
+                </p>
+            </div>
+            <div class="footer-links">
+                <h3>Contact</h3>
+                <p>📞 06 43 35 11 52</p>
+                <p>✉️ <a href="mailto:contact.soconciergerie@gmail.com" style="color: white; text-decoration: none;">contact.soconciergerie@gmail.com</a></p>
+                <p>📍 40160 Gastes</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 So'Conciergerie - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <button onclick="topFunction()" id="scrollBtn">⬆️</button>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("navLinks").classList.toggle("active");
+        }
+
+        function closeMenu() {
+            document.getElementById("navLinks").classList.remove("active");
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        window.onscroll = function() {
+            let btn = document.getElementById("scrollBtn");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        };
+
+        function topFunction() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, {threshold: 0.1});
+
+        document.querySelectorAll("section, .pack-card, .bien-card, .service-card, .temoignage-card, .map-container, .map-iframe, .decouvrir-card").forEach(el => {
+            el.style.opacity = 0;
+            el.style.transform = "translateY(30px)";
+            el.style.transition = "all 0.8s ease";
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
